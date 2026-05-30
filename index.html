@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مفاجأة لفاطمة</title>
+    <title>مفاجأة غالية</title>
     <style>
         * {
             box-sizing: border-box;
@@ -17,7 +17,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            /* استخدام الصورة الخلفية المرفقة */
+            /* استخدام الصورة الخلفية الخاصة بك */
             background: url('32530.jpg') no-repeat center center/cover;
             overflow: hidden;
             position: relative;
@@ -28,7 +28,7 @@
             content: '';
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0, 0, 0, 0.4);
+            background: rgba(0, 0, 0, 0.5);
             z-index: 1;
         }
 
@@ -50,11 +50,12 @@
         }
 
         h2 {
-            font-size: 1.6rem;
-            line-height: 1.6;
+            font-size: 1.4rem;
+            line-height: 1.8;
             margin-bottom: 25px;
             text-shadow: 0 2px 4px rgba(0,0,0,0.5);
             animation: fadeIn 0.8s ease-in-out forwards;
+            white-space: pre-line;
         }
 
         .btn {
@@ -75,21 +76,7 @@
             box-shadow: 0 6px 20px rgba(255, 117, 140, 0.6);
         }
 
-        .emoji-btn {
-            font-size: 3.5rem;
-            background: none;
-            border: none;
-            cursor: pointer;
-            transition: transform 0.3s;
-            display: inline-block;
-            animation: pulse 1.5s infinite;
-        }
-
-        .emoji-btn:hover {
-            transform: scale(1.2);
-        }
-
-        /* الشاشة النهائية لكلمة أحبك */
+        /* الشاشة النهائية لكلمة أحبك والقلب */
         .final-screen {
             display: none;
             position: fixed;
@@ -99,14 +86,55 @@
             justify-content: center;
             align-items: center;
             flex-direction: column;
-            color: #ff4757;
         }
 
         .love-text {
-            font-size: 5rem;
+            font-size: 3.5rem;
             font-weight: bold;
-            text-shadow: 0 0 20px rgba(255, 71, 87, 0.8);
-            animation: scaleUp 1.5s infinite alternate;
+            color: #ff4757;
+            text-shadow: 0 0 25px rgba(255, 71, 87, 0.8);
+            margin-bottom: 20px;
+            animation: pulseText 1.5s infinite alternate;
+        }
+
+        /* تصميم وتأثير قلب الحب المتفجر بالأسماء */
+        .heart-box {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            background-color: #ff4757;
+            transform: rotate(-45deg);
+            box-shadow: 0 0 40px rgba(255, 71, 87, 0.6);
+            animation: beat 0.6s infinite alternate;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .heart-box::before,
+        .heart-box::after {
+            content: '';
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            background-color: #ff4757;
+            border-radius: 50%;
+        }
+
+        .heart-box::before { top: -90px; left: 0; }
+        .heart-box::after { left: 90px; top: 0; }
+
+        /* الأسماء داخل القلب */
+        .names-inside {
+            transform: rotate(45deg);
+            position: absolute;
+            z-index: 12;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.4;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
         }
 
         /* الأنميشن */
@@ -115,44 +143,63 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-            100% { transform: scale(1); }
+        @keyframes beat {
+            0% { transform: scale(0.95) rotate(-45deg); }
+            100% { transform: scale(1.05) rotate(-45deg); }
         }
 
-        @keyframes scaleUp {
-            0% { transform: scale(0.9); text-shadow: 0 0 10px rgba(255, 71, 87, 0.6); }
-            100% { transform: scale(1.1); text-shadow: 0 0 30px rgba(255, 71, 87, 1); }
+        @keyframes pulseText {
+            0% { transform: scale(0.95); }
+            100% { transform: scale(1.05); }
         }
     </style>
 </head>
 <body>
 
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
     <div class="container" id="box">
         <div id="step1">
-            <h2>هلا فاطمة، شلونج؟ شخبارج إن شاء الله مرتاحة؟ ✨</h2>
-            <button class="btn" onclick="nextStep(2)">أنا بخير، شكراً</button>
+            <h2>أهلاً ملاكي الغاليه ❤️
+نورتي هالمكان بوجودج والله كأن الصفحة صارت أحلى بس لأنج فتحتيها ✨
+وجودج هنا مو صدفة هذا شي أنا كنت مخططله من زمان...</h2>
+            <button class="btn" onclick="nextStep(2)">الانتقال إلى التالي</button>
         </div>
 
         <div id="step2" style="display: none;">
-            <h2>فاطمة يا أعز إنسانة بحياتي، أحبج يا أحلى صدفة مرت عليه.. ربي يجمعنا سوة وما يفرقنا شي يا قلبي وروحي أنتِ لو تدرين شكد غالية.. ❤️</h2>
-            <button class="emoji-btn" onclick="nextStep(3)">🫣</button>
+            <h2>ما أعرف شلون أوصفها بالضبط..
+بس أنتي مو شخص عادي بالنسبة إلي 🌹
+بيج شي مختلف يخلي الواحد يرتاح..
+وأحبج بطريقة هادئة بدون ضجيج بس حقيقية ❤️</h2>
+            <button class="btn" onclick="nextStep(3)">التالي ✨</button>
         </div>
 
         <div id="step3" style="display: none;">
-            <h2>أدري الهدية بسيطة وأنتِ تستاهلين الأفضل يا روحي، بس هذا الي أكدر عليه حالياً وإن شاء الله أعوضج بالمستقبل وأقدملج كل شي تتمنيه.. 🌹</h2>
-            <button class="btn" onclick="showLoveScreen()">تعديل/خروج</button>
+            <h2>يمكن ما تحسين بهالشي..
+بس صدقيني أنتي دايم ببالي 💭
+اسمج يمر على فكري بدون سبب..
+وصرت أفكر بيج أكثر مما أتوقع 🥰</h2>
+            <button class="btn" onclick="showLoveScreen()">النهاية ❤️</button>
         </div>
     </div>
 
     <div class="final-screen" id="finalScreen">
-        <div class="love-text">أُحِبُّج ❤️</div>
+        <div class="love-text">أحبكِ</div>
+        <div class="heart-box">
+            <div class="names-inside">فاطمة<br>&<br>علي</div>
+        </div>
     </div>
 
     <script>
         function nextStep(step) {
-            // إخفاء الخطوات السابقة وإظهار الخطوة التالية بسلاسة
+            // تشغيل الأغنية فور تفاعل المستخدم مع الزر الأول
+            const music = document.getElementById('bgMusic');
+            if (music.paused) {
+                music.play().catch(error => console.log("المتصفح يتطلب تفاعلاً لتشغيل الصوت: ", error));
+            }
+
             if (step === 2) {
                 document.getElementById('step1').style.display = 'none';
                 document.getElementById('step2').style.display = 'block';
@@ -163,17 +210,9 @@
         }
 
         function showLoveScreen() {
-            // إخفاء الصندوق الرئيسي وإظهار كلمة أحبك الكبيرة
             document.getElementById('box').style.display = 'none';
             const final = document.getElementById('finalScreen');
             final.style.display = 'flex';
-
-            // إغلاق الرابط تلقائياً بعد 3 ثوانٍ لتسلمها الهدية باليد
-            setTimeout(() => {
-                window.close();
-                // كحماية إضافية إذا لم يغلق المتصفح التبويب تلقائياً
-                final.innerHTML = '<div class="love-text" style="font-size: 2rem;">خذي هديتج الآن.. 😉❤️</div>';
-            }, 3500);
         }
     </script>
 </body>
